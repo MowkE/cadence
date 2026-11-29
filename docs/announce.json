@@ -1,10 +1,11 @@
 {
-  "id": "2026-11-3100-modes",
-  "minVersion": "3.10.0",
-  "title": "Cadence 3.10 is here",
-  "body": "Modes. One switch that sets Cadence up for what you are doing. Study has a focus timer you can share in a session. Dev pings you when your AI is done. Inspiration shows a quote, picture or clip of yours when no music is playing.\n\nStage is open to everyone now, in Settings, Effects.\n\nYour data. You can delete your account, listen along is encrypted, and there is a privacy page that says what Cadence does. Everyone in a listen along session needs this version.",
+  "id": "2026-11-3110-discord",
+  "minVersion": "3.11.0",
+  "title": "Cadence 3.11 is here",
+  "body": "Your song on Discord. Switch on Show my song on Discord in Settings, System, and your profile shows what you are playing in Cadence. Host a listen along and your status gets a button for friends to join.\n\nIt is off until you turn it on, and it never shows lyrics. Discord has to be open, with activity sharing on in its Activity Privacy settings.\n\nStage has two new hand drawn styles, Sketch and Doorway, and a Portrait shape for phone videos.",
   "cta": {
-    "label": "Open Settings",
-    "action": "settings"
+    "label": "Join the Discord",
+    "action": "url",
+    "url": "https://discord.gg/DA5NeAxdhy"
   }
 }

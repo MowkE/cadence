@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a listen along in Cadence</title>
+<link rel="icon" href="./media/icon.png">
+<!--
+  Where the "Listen along" button on someone's Discord status lands. Discord's buttons can only open a
+  web address, so this page takes the session code from the address (join.html#join=ABCD-EFGH) and
+  hands it to Cadence through its own link, cadence://join/ABCD-EFGH. The code stays in the part of the
+  address after the #, which a browser never sends to the server. Nothing is stored here.
+-->
+<style>
+  /* The paper, Inter and sage of the cards inside Cadence, same as the sign in page */
+  :root {
+    color-scheme: light;
+    --page: #f5f3ea; --card: #fbfaf4; --line: #d6dacb;
+    --ink: #2f3a2b; --text: #4a5547; --muted: #7b8375;
+    --accent: #3e604b; --accent-press: #2c4b38; --accent-ink: #fffdef; --focus: #648970;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #151815; --card: #1c201d; --line: #3b443c;
+      --ink: #f2f0e6; --text: #c6cabb; --muted: #98a091;
+      --accent: #a3c596; --accent-press: #b9d6ad; --accent-ink: #162017; --focus: #a3c596;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh; padding: 24px 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--page); color: var(--text);
+    font: 15px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  }
+  main { width: 100%; max-width: 400px; padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 2px; }
+  h1 { margin: 0 0 6px; color: var(--ink); font-size: 20px; font-weight: 600; line-height: 1.25; }
+  p { margin: 0 0 14px; }
+  .code { margin: 18px 0; color: var(--ink); font-size: clamp(22px, 8vw, 30px); font-weight: 650; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .go { display: block; width: 100%; padding: 12px 16px; border: 0; border-radius: 2px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+  .go:hover { background: var(--accent-press); }
+  .go:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .after { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <div id="has" hidden>
+    <h1>Join the listen along</h1>
+    <p>Cadence will play along with your friend, in time, on your own music app.</p>
+    <div class="code" id="code"></div>
+    <a class="go" id="go" href="#">Open in Cadence</a>
+    <p class="after">Nothing happened? You need Cadence first. <a href="./index.html">Get Cadence</a>, then come back to this page or type the code into Listen along.</p>
+  </div>
+  <div id="none" hidden>
+    <h1>This link has no session code</h1>
+    <p>Ask your friend for the code and type it into Listen along in Cadence.</p>
+    <p class="after"><a href="./index.html">Get Cadence</a></p>
+  </div>
+</main>
+<script>
+(function () {
+    'use strict';
+    // The code is eight letters and digits, written ABCD-EFGH. Anything else is not passed on
+    var found = /join[=/:#]*([A-Za-z0-9]{4})-?([A-Za-z0-9]{4})(?![A-Za-z0-9])/.exec(location.hash + '&' + location.search);
+    if (!found) { document.getElementById('none').hidden = false; return; }
+    var code = (found[1] + '-' + found[2]).toUpperCase(), link = 'cadence://join/' + code;
+    document.getElementById('code').textContent = code;
+    document.getElementById('go').href = link;
+    document.getElementById('has').hidden = false;
+    // Try straight away, so one click on Discord is usually enough. The button is there for a browser that asks first
+    setTimeout(function () { location.href = link; }, 350);
+})();
+</script>
+</body>
+</html>

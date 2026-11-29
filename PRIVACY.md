@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 25 November 2026.
+Last updated 29 November 2026.
 
 Applies to Cadence from version 3.10.0.
 
@@ -98,9 +98,16 @@ on Windows and usually `~/.config/spotify-overlay` on Linux. Deleting it resets 
 | ntfy.sh | Encrypted listen along sessions (see below) | Only while you host or join a session |
 | Spotify | Requests made with your own Spotify keys | Only if you added keys |
 | YouTube Music, iTunes Search | Artist and title, to find the host's song on your service | Only as a listen along guest |
+| The Discord app on your computer | The song's title, artist and album, the address of its cover, and how far into the song you are. While you host a listen along that friends can see, also a link that holds the session code | Only if you switch "Show my song on Discord" on (off by default) |
 
 Like any internet request, each of these lets that service see your IP address. Cadence adds no
 identifier of its own to the lyric, artwork, font or update requests.
+
+The Discord status is handed to the Discord app on the same computer, not sent over the internet by
+Cadence. Discord then shows it to whoever can see your Discord profile, under Discord's own rules.
+Lyrics are never part of it. The link it carries while you host is a way into your session, and anyone
+who can see your status can use it, so it is only there for a session you have left visible to friends.
+Switching the setting off, or quitting Cadence, clears the status.
 
 ## Accounts
 

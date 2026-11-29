@@ -185,6 +185,7 @@ The short version. The full account, written from an audit of the code, is in [P
 - **What it reads on your computer.** The song that is playing, and how bright the screen is behind the overlay (a tiny picture that is measured and thrown away, never saved or sent). No keystrokes, no audio, no browsing history.
 - **Accounts.** Google sign in gives Cadence your name, email and picture. The cloud keeps your profile, friends and messages. Your email is not stored in the database, and profiles cannot be listed, only looked up by @handle.
 - **What you are playing** is shown to your friends while "Show friends what I am playing" is on. Switch it off in Settings, Account. It is cleared when you quit.
+- **Discord status** is off by default. With "Show my song on Discord" on (Settings, System), the Discord app on your computer is given the song, artist and cover to show on your profile, and a join link while you host a session friends can see. Never lyrics.
 - **Listen along is encrypted end to end** with a key made from the session code. The relay cannot read it. Whoever has the code can.
 - **Statistics** (the listening card, recaps) are worked out and kept on your computer. They leave only when you send one to a friend.
 - **Deleting.** Settings, Account has "Delete account", which removes everything the cloud holds about you, and "Delete my listening statistics". You can delete a message you sent, and removing a friend deletes the conversation.

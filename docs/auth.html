@@ -127,6 +127,10 @@
   })();
   // The page cannot see whether Cadence opened, so the way out shows up after this long either way
   const HELP_DELAY_MS = 2500;
+  // The Google window can open behind other windows, and a private window can stop it from finishing.
+  // If nothing has come back after this long, the page says what to try. (A test build may shorten it.)
+  const SLOW_GOOGLE_MS = local && Number(q.get('slow')) > 0 ? Number(q.get('slow')) : 8000;
+  const SLOW_GOOGLE = 'No Google window? It may be behind other windows. If nothing opened, reload this page and allow pop ups. A private window can block sign in, so use a normal one.';
 
   const $ = id => document.getElementById(id);
   const title = $('title'), msg = $('msg'), go = $('go'), help = $('help'), open = $('open'), copy = $('copy'), code = $('code'), note = $('note');
@@ -203,7 +207,9 @@
       const attempt = openGoogle();
       if (!attempt) { show('noload'); return; }
       show('google');
-      const result = await attempt;
+      const slow = setTimeout(() => { if (document.body.dataset.state === 'google') msg.textContent = SLOW_GOOGLE; }, SLOW_GOOGLE_MS);
+      let result;
+      try { result = await attempt; } finally { clearTimeout(slow); }
       token = (result && result.credential && result.credential.idToken) || '';
       // The token is all that was needed. Sign the browser back out so no session is left behind in it.
       try { if (auth && typeof auth.signOut === 'function') Promise.resolve(auth.signOut()).catch(() => {}); } catch (err) { /* nothing was kept */ }

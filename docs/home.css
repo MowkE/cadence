@@ -57,3 +57,5 @@ footer a{margin-left:20px}footer a:first-child{margin-left:0}
 .inapp a{color:var(--ink);background:var(--paper);padding:7px 12px;border-radius:6px;text-decoration:none;font-weight:700;white-space:nowrap}
 @media(max-width:820px){.nav nav a:not(.nav-get){display:none}.hero{padding-top:40px}.band{display:block;padding:16px 0}.band h2{width:auto;margin:0 0 8px}.track li{padding:0 20px}section.feature{grid-template-columns:1fr;gap:24px;padding-top:64px}section.feature:nth-of-type(even) .text{order:0}.grid{grid-template-columns:1fr}.os{grid-template-columns:1fr}.shot{margin-top:40px}}
 @media(prefers-reduced-motion:reduce){.track{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}.track ul{animation:none}.track ul[aria-hidden]{display:none}html{scroll-behavior:auto}.get{transition:none}}
+
+.card{cursor:pointer}.card:active{opacity:.85}

@@ -59,3 +59,5 @@ footer a{margin-left:20px}footer a:first-child{margin-left:0}
 @media(prefers-reduced-motion:reduce){.track{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}.track ul{animation:none}.track ul[aria-hidden]{display:none}html{scroll-behavior:auto}.get{transition:none}}
 
 .card{cursor:pointer}.card:active{opacity:.85}
+.phone .row{grid-template-columns:1fr 56px}.phone .row #copy{display:flex;align-items:center;justify-content:center;padding:0}.phone .row.one{grid-template-columns:1fr}
+.phone .row #copy[hidden]{display:none}

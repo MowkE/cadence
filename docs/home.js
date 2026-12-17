@@ -18,8 +18,9 @@
     return;
   }
   root.classList.add('is-phone');
+  var TICK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var text='Cadence, floating lyrics for your desktop. Open this on your computer.';
-  var flash=function(el,msg){var was=el.textContent;el.textContent=msg;setTimeout(function(){el.textContent=was;},1800);};
+  var flash=function(el,msg){var was=el.innerHTML;if(el.id==='copy')el.innerHTML=TICK;else el.textContent=msg;setTimeout(function(){el.innerHTML=was;},1800);};
   var copy=function(el){
     var done=function(){flash(el,'Copied');},fail=function(){window.prompt('Copy this link',SITE);};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SITE).then(done,fail);else fail();

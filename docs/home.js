@@ -26,10 +26,7 @@
   };
   var send=$('send');
   // No share sheet (most Android in-app browsers): the main button copies instead.
-  var drop=$('drop');drop.textContent=ios?'AirDrop it':'Quick Share it';
-  if(!navigator.share){$('send-label').textContent='Copy the link';$('copy').hidden=true;drop.hidden=true;$('copy').parentNode.hidden=true;}
-  // The web cannot open AirDrop by itself. This opens the share sheet, where it is one tap away.
-  drop.addEventListener('click',function(){navigator.share({url:SITE}).catch(function(){});});
+  if(!navigator.share){$('send-label').textContent='Copy the link';$('copy').hidden=true;$('copy').parentNode.classList.add('one');}
   send.addEventListener('click',function(){
     if(navigator.share)navigator.share({title:'Cadence',text:text,url:SITE}).catch(function(){});
     else copy($('send-label'));
@@ -72,7 +69,6 @@
     if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 76px Manrope'),document.fonts.load('500 46px Manrope')]).then(go,go);else go();
   };
   var hint=document.querySelector('.phone.keep .note');
-  $('save').addEventListener('click',function(){save($('save'),'Save a reminder');});
   $('card').addEventListener('click',function(){save(hint,'Tap the card to save it as a picture.');});
   $('card').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('card').click();}});
 

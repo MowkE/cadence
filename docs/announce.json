@@ -1,8 +1,8 @@
 {
-  "id": "2026-11-3110-discord",
-  "minVersion": "3.11.0",
-  "title": "Cadence 3.11 is here",
-  "body": "Your song on Discord. Switch on Show my song on Discord in Settings, System, and your profile shows what you are playing in Cadence. Host a listen along and your status gets a button for friends to join.\n\nIt is off until you turn it on, and it never shows lyrics. Discord has to be open, with activity sharing on in its Activity Privacy settings.\n\nStage has a new hand drawn style, Sketch, and a Portrait shape for phone videos.",
+  "id": "2026-12-3k-teaser",
+  "minVersion": "3.9.0",
+  "title": "Coming at 3k",
+  "body": "I got a hella cool update coming out at 3k!",
   "cta": {
     "label": "Join the Discord",
     "action": "url",

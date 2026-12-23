@@ -4,7 +4,7 @@
   var REL='https://github.com/MowkE/cadence/releases/latest/download/';
   var FILES={mac:'Cadence-mac-arm64.dmg',win:'Cadence-win-x64-Setup.exe',linux:'Cadence-linux-x86_64.AppImage'};
   var NAMES={mac:'Mac',win:'Windows',linux:'Linux'};
-  var SITE='https://samahith.me/cadence/';
+  var SITE='https://cadenceplay.me/';
   var ua=navigator.userAgent||'',root=document.documentElement;
   var $=function(id){return document.getElementById(id);};
   var android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
@@ -46,7 +46,7 @@
     x.fillStyle='#f4f1ea';x.font='700 76px '+F;x.fillText('cadence',250,216);
     x.fillStyle='#c9c6bb';x.font='500 46px '+F;x.fillText('Lyrics that float over your desktop',80,380);
     x.font='500 40px '+F;x.fillText('Open on your computer',80,620);
-    x.fillStyle='#f4f1ea';x.font='700 92px '+F;x.fillText('samahith.me/cadence',80,730);
+    x.fillStyle='#f4f1ea';x.font='700 92px '+F;x.fillText('cadenceplay.me',80,730);
     x.fillStyle='#c9c6bb';x.font='500 42px '+F;x.fillText('Mac, Windows and Linux. Free.',80,810);
     return c;
   };
@@ -76,7 +76,7 @@
   if(inapp){
     root.classList.add('is-inapp');
     var out=$('open-out');
-    if(android)out.href='intent://samahith.me/cadence/#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(SITE)+';end';
+    if(android)out.href='intent://cadenceplay.me/#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(SITE)+';end';
     else if(ios)out.href='x-safari-'+SITE;
     else out.hidden=true;
   }

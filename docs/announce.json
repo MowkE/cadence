@@ -1,11 +1,10 @@
 {
-  "id": "2026-12-3k-teaser",
-  "minVersion": "3.9.0",
-  "title": "Coming at 3k",
-  "body": "I got a hella cool update coming out at 3k!",
+  "id": "2026-12-3120-christmas",
+  "minVersion": "3.12.0",
+  "title": "Christmas update",
+  "body": "Four new Remix scenes. Christmas Eve, By the Fire, Northern Lights and Gingerbread Lane.\n\nSettings, Effects has three new switches. Snow, Lights and Santa hat.\n\nThe 3k update is still coming.",
   "cta": {
-    "label": "Join the Discord",
-    "action": "url",
-    "url": "https://discord.gg/DA5NeAxdhy"
+    "label": "Open Remix",
+    "action": "remix"
   }
 }

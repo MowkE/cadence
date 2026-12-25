@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 29 November 2026.
+Last updated 24 December 2026.
 
 Applies to Cadence from version 3.10.0.
 
@@ -34,6 +34,13 @@ song, artist, album, artwork, position and whether it is paused.
   another media session, including a video in a browser, and treat it as the song.
 - Linux: from MPRIS, the standard way players announce what they play.
 
+**The app and the tab in front, while Study mode blocks things.** Only if you listed sites or
+apps to block in Study mode, and only while a focus round runs. About every two seconds Cadence
+reads the name of the app in front and, if it is a browser, the address of the tab in front, to
+see whether it is on your list. If it is, your pet walks over and the tab is closed or the app is
+asked to quit. Nothing read this way is saved or sent, and nothing is read in a break or outside
+Study mode. Mac only. macOS asks you before Cadence may talk to each browser.
+
 **How bright the screen is behind the overlay.** With Contrast on Auto (the default), every few
 seconds the app takes a very small picture of the display (160 by 100 pixels), works out whether
 the area behind the overlay is light or dark, and throws the picture away. The picture is never
@@ -66,7 +73,7 @@ mode yourself.
 
 Everything below lives in the app's data folder and nowhere else.
 
-- Your settings and looks.
+- Your settings, your looks and your pet.
 - Sign in tokens for your Cadence account, and for Spotify if you added your own Spotify keys. On
   Windows and Linux these are encrypted with the system's secure storage, tied to your login. On
   Mac they are a file that only your user account can read: Cadence is not signed with an Apple

@@ -46,18 +46,21 @@ section.feature:nth-of-type(even) .text{order:2}
 .os a.mine{background:var(--ink);color:var(--paper);border-color:var(--ink)}.os a.mine span{color:#c9c6bb}
 footer{margin:96px 0 0;border-top:1px solid var(--line);padding:28px 24px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft);max-width:1080px;margin-left:auto;margin-right:auto}
 footer a{margin-left:20px}footer a:first-child{margin-left:0}
-/* phone: the download becomes a way to get the link onto a computer */
+/* phone: a line, a drawing and a button. The download becomes a way to get the link onto a computer */
 .phone,.inapp{display:none}
-.is-phone .desk{display:none}.is-phone .phone{display:block}
+.is-phone .desk,.is-phone .lede,.is-phone .nav .nav-get{display:none}
+.is-phone .phone{display:block;max-width:440px;margin-left:auto;margin-right:auto}
+.is-phone .hero{padding-top:12px}.is-phone .hero h1{font-size:clamp(30px,9vw,44px);line-height:1.1;max-width:none;margin-bottom:18px;text-wrap:balance}
+.is-phone .doodle{width:100%;margin-bottom:22px}
 .phone .get{width:100%;justify-content:center;padding:20px 24px}
-.phone .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
-.phone .row a,.phone .row button,.phone .disc{display:block;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 10px;font:600 16px Manrope,system-ui,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
-.phone .row.one{grid-template-columns:1fr}.phone .row [hidden]{display:none}.is-phone .nav .nav-get{display:none}.phone .disc{margin:10px 0 0}.phone.keep{margin-top:34px}.card{background:var(--ink);color:var(--paper);border-radius:10px;padding:26px 22px;margin:12px 0 0;text-align:left}.card-top{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-.02em}.card p{margin:0}.card-what{color:#c9c6bb;font-size:15px;margin-top:10px!important}.card-do{font-size:13px;color:#c9c6bb;margin-top:26px!important}.card-url{font-size:clamp(20px,6.6vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.15}.card-os{color:#c9c6bb;font-size:14px;margin-top:8px!important}.phone .note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.phone .row{display:grid;grid-template-columns:1fr 56px;gap:10px;margin:10px 0 0}.phone .row.one{grid-template-columns:1fr}
+.phone .row a,.phone .row button{display:block;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 10px;font:600 16px Manrope,system-ui,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+.phone .row #copy{display:flex;align-items:center;justify-content:center;padding:0}.phone .row #copy[hidden]{display:none}
+.phone .note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.phone h2{font-size:clamp(25px,7vw,34px);line-height:1.15;letter-spacing:-.025em;font-weight:700;text-align:center;text-wrap:balance;margin:64px 0 20px}
+.phone .word{background:none;border:0;padding:8px;font:500 15px Manrope,system-ui,sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.is-phone .bands{margin-top:48px}.is-phone .final{padding-top:0}.is-phone footer{margin-top:56px}
 .is-inapp .inapp{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);padding:11px 16px;font-size:14px;position:sticky;top:0;z-index:5}
 .inapp a{color:var(--ink);background:var(--paper);padding:7px 12px;border-radius:6px;text-decoration:none;font-weight:700;white-space:nowrap}
 @media(max-width:820px){.nav nav a:not(.nav-get){display:none}.hero{padding-top:40px}.band{display:block;padding:16px 0}.band h2{width:auto;margin:0 0 8px}.track li{padding:0 20px}section.feature{grid-template-columns:1fr;gap:24px;padding-top:64px}section.feature:nth-of-type(even) .text{order:0}.grid{grid-template-columns:1fr}.os{grid-template-columns:1fr}.shot{margin-top:40px}}
 @media(prefers-reduced-motion:reduce){.track{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}.track ul{animation:none}.track ul[aria-hidden]{display:none}html{scroll-behavior:auto}.get{transition:none}}
-
-.card{cursor:pointer}.card:active{opacity:.85}
-.phone .row{grid-template-columns:1fr 56px}.phone .row #copy{display:flex;align-items:center;justify-content:center;padding:0}.phone .row.one{grid-template-columns:1fr}
-.phone .row #copy[hidden]{display:none}

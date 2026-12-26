@@ -25,22 +25,26 @@
     var done=function(){flash(el,'Copied');},fail=function(){window.prompt('Copy this link',SITE);};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SITE).then(done,fail);else fail();
   };
-  var send=$('send');
-  // No share sheet (most Android in-app browsers): the main button copies instead.
-  if(!navigator.share){$('send-label').textContent='Copy the link';$('copy').hidden=true;$('copy').parentNode.classList.add('one');}
-  send.addEventListener('click',function(){
-    if(navigator.share)navigator.share({title:'Cadence',text:text,url:SITE}).catch(function(){});
-    else copy($('send-label'));
+  // Both send buttons, top and bottom, do the same thing.
+  // No share sheet (most Android in-app browsers): they copy the link instead, and say so.
+  if(!navigator.share){$('copy').hidden=true;$('copy').parentNode.classList.add('one');}
+  ['send','send-2'].forEach(function(id){
+    var button=$(id),label=button.firstElementChild;
+    if(!navigator.share)label.textContent='Copy the link';
+    button.addEventListener('click',function(){
+      if(navigator.share)navigator.share({title:'Cadence',text:text,url:SITE}).catch(function(){});
+      else copy(label);
+    });
   });
   $('copy').addEventListener('click',function(){copy($('copy'));});
   $('mail').href='mailto:?subject='+encodeURIComponent('Cadence, for my computer')+'&body='+encodeURIComponent(text+'\n\n'+SITE);
 
-  // The reminder card as a real picture: drawn here, then saved or handed to the share sheet.
+  // A reminder as a real picture: drawn here, then saved or handed to the share sheet.
   var draw=function(){
     var W=1080,H=960,c=document.createElement('canvas');c.width=W;c.height=H;
     var x=c.getContext('2d'),F='Manrope,system-ui,sans-serif';
     x.fillStyle='#1d1d1b';x.fillRect(0,0,W,H);
-    var img=document.querySelector('.card-top img');
+    var img=document.querySelector('.brand img');
     try{x.save();x.beginPath();x.arc(150,190,70,0,Math.PI*2);x.clip();x.drawImage(img,80,120,140,140);x.restore();}catch(e){x.restore();}
     x.textBaseline='alphabetic';
     x.fillStyle='#f4f1ea';x.font='700 76px '+F;x.fillText('cadence',250,216);
@@ -56,7 +60,7 @@
     var end=function(msg){el.textContent=msg;setTimeout(function(){el.textContent=was;saving=false;},1800);};
     var go=function(){
       draw().toBlob(function(blob){
-        if(!blob)return end('Screenshot the card instead');
+        if(!blob)return end('That did not work');
         var file;try{file=new File([blob],'cadence.png',{type:'image/png'});}catch(e){}
         // iPhone: the share sheet has Save Image and AirDrop. Android: a plain download lands in the gallery.
         if(ios&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
@@ -69,9 +73,7 @@
     };
     if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 76px Manrope'),document.fonts.load('500 46px Manrope')]).then(go,go);else go();
   };
-  var hint=document.querySelector('.phone.keep .note');
-  $('card').addEventListener('click',function(){save(hint,'Tap the card to save it as a picture.');});
-  $('card').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('card').click();}});
+  $('save').addEventListener('click',function(){save($('save'),'Save it as a picture');});
 
   if(inapp){
     root.classList.add('is-inapp');

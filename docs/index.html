@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f1ea">
 <meta name="description" content="Cadence floats synced lyrics over your desktop. Works with Spotify, Apple Music and YouTube Music on Mac, Windows and Linux. Free.">
 <meta property="og:title" content="Cadence. Lyrics that float over your desktop."><meta property="og:description" content="Synced lyrics for Spotify, Apple Music and YouTube Music. Listen along with friends on any of them. Mac, Windows and Linux."><meta property="og:type" content="website"><meta property="og:image" content="https://cadenceplay.me/media/og.png"><meta name="twitter:image" content="https://cadenceplay.me/media/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>/* phones get their own version of the page from the first moment, so nothing of the computer version loads there */
+(function(u){if(/Android|iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.className='is-phone';})(navigator.userAgent||'');</script>
 <title>Cadence. Lyrics that float over your desktop.</title><link rel="icon" href="./media/icon.png"><link rel="stylesheet" href="./home.css">
 </head>
 <body>
@@ -12,7 +14,7 @@
 <main class="wrap">
 <section class="hero">
 <h1>Lyrics that float over your desktop.</h1>
-<img class="phone doodle" src="./media/doodle-over.svg" alt="A computer screen with a lyrics note stuck on top. The note stays while the screen changes from Minecraft to homework to coding" loading="lazy" width="360" height="276">
+<div class="phone scene" data-clip="./media/phone-over.mp4" style="--w:1170;--h:900"><picture><source media="(pointer:coarse)" srcset="./media/phone-over.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-still="./media/phone-over.webp" alt="A laptop with a small Cadence window in the top left corner, playing a song and lighting up its lyrics word by word. The window stays there while the screen goes from a game to homework to code" fetchpriority="high"></picture></div>
 <p class="lede">Cadence shows the words to whatever you are playing, in time with the song, on top of everything else. Free, with no account needed.</p>
 <div class="desk">
 <a class="get" id="get" href="https://github.com/MowkE/cadence/releases/latest/download/Cadence-mac-arm64.dmg"><span id="get-label">Download Cadence</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg></a>
@@ -34,9 +36,9 @@
 
 <div class="phone tour">
 <h2>Listen along with friends</h2>
-<img class="doodle" src="./media/doodle-together.svg" alt="Two computers, yours and a friend's, showing the same lyrics with music notes passing between them" loading="lazy" width="360" height="204">
+<div class="scene tall" data-clip="./media/phone-together.mp4" style="--w:1170;--h:1500"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-still="./media/phone-together.webp" alt="Two laptops, each with a small Cadence window showing the same lyrics with the same word lit. On yours it is night, you are working and Spotify is playing. On your friend's it is morning, they are studying and YouTube Music is playing. Music notes fly from one to the other"></div>
 <h2>Make it look how you want</h2>
-<img class="doodle" src="./media/doodle-looks.svg" alt="The same lyrics as a yellow note, then a dark neon bar, then sung by a green cat wearing headphones" loading="lazy" width="360" height="276">
+<div class="scene" data-clip="./media/phone-looks.mp4" style="--w:1170;--h:900"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-still="./media/phone-looks.webp" alt="A small Cadence window in the top left corner of a desktop, playing a song while a brush paints new looks onto it. A neon city turns to snow, then into a pet in headphones singing the next lines, then to autumn trees"></div>
 </div>
 
 <div class="desk" id="features">
@@ -78,7 +80,7 @@
 </div>
 <div class="phone">
 <h2>Get it on your computer</h2>
-<img class="doodle" src="./media/doodle-send.svg" alt="A music note flying from a phone to a computer" loading="lazy" width="360" height="196">
+<div class="scene" data-clip="./media/phone-send.mp4" style="--w:1170;--h:1000"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-still="./media/phone-send.webp" alt="A phone with the Send to my computer button next to a laptop. The link folds into a paper plane and flies to the laptop. There it opens as a page with a download button, and Cadence starts with a song playing"></div>
 <button class="get" id="send-2" type="button"><span>Send to my computer</span></button>
 <p class="note"><button class="word" id="save" type="button">Save it as a picture</button></p>
 </div>

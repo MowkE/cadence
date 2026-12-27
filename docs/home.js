@@ -8,7 +8,7 @@
   var ua=navigator.userAgent||'',root=document.documentElement;
   var $=function(id){return document.getElementById(id);};
   var android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-  var phone=android||ios;
+  var phone=root.classList.contains('is-phone');  // decided in the page's head
   var inapp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(ua);
   var os=/Windows/i.test(ua)?'win':/Linux|X11|CrOS/i.test(ua)&&!android?'linux':'mac';
 
@@ -17,7 +17,6 @@
     var mine=$('os-'+os);if(mine)mine.classList.add('mine');
     return;
   }
-  root.classList.add('is-phone');
   var TICK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var text='Cadence, floating lyrics for your desktop. Open this on your computer.';
   var flash=function(el,msg){var was=el.innerHTML;if(el.id==='copy')el.innerHTML=TICK;else el.textContent=msg;setTimeout(function(){el.innerHTML=was;},1800);};
@@ -82,4 +81,42 @@
     else if(ios)out.href='x-safari-'+SITE;
     else out.hidden=true;
   }
+
+  // The four pictures: a still, then a silent loop over it. The first still is already loading (see its <picture>), the
+  // others load as people get near. A still says it all by itself, so where a loop can't or shouldn't play, it just stays.
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)'),net=navigator.connection||{},updates=[];
+  var slow=function(){return net.saveData||/2g|3g/.test(net.effectiveType||'');};
+  // Some iPhone apps only play video full screen. They say so here, and get the still.
+  var fullOnly=/iPhone|iPod/.test(ua)&&window.matchMedia('not all and (-webkit-video-playable-inline)').matches;
+  [].forEach.call(document.querySelectorAll('.scene'),function(box){
+    var img=box.querySelector('img'),still=img.getAttribute('data-still'),clip=null,ready=false,seen=false,failed=fullOnly;
+    var update=function(){
+      var play=ready&&seen&&!calm.matches&&!document.hidden;
+      if(play&&!clip&&!failed&&!slow()){
+        clip=document.createElement('video');
+        ['muted','loop','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback'].forEach(function(name){clip.setAttribute(name,'');});
+        clip.setAttribute('preload','none');clip.setAttribute('aria-hidden','true');clip.muted=true;
+        clip.addEventListener('playing',function(){if(!this.paused)this.className='on';});
+        clip.addEventListener('error',function(){failed=true;if(clip)box.removeChild(clip);clip=null;});
+        clip.src=box.getAttribute('data-clip');box.appendChild(clip);
+      }
+      if(!clip)return;
+      if(calm.matches)clip.className='';
+      if(!play){clip.pause();return;}
+      var going=clip.play();if(going&&going.catch)going.catch(function(){});  // refused, as in Low Power Mode: the still stays
+    };
+    var arrived=function(){ready=true;update();};
+    var load=function(){
+      img.addEventListener('load',function(){if(img.naturalWidth>1)arrived();});img.addEventListener('error',arrived);
+      if((img.currentSrc||'').indexOf(still.replace('./','/'))<0)img.src=still;else if(img.complete)arrived();
+    };
+    if(!window.IntersectionObserver){load();return;}  // old Safari gets the stills
+    updates.push(update);
+    var last=function(list){return list[list.length-1].isIntersecting;};
+    var near=new IntersectionObserver(function(list){if(last(list)){near.disconnect();load();}},{rootMargin:'600px 0px'});near.observe(box);
+    new IntersectionObserver(function(list){seen=last(list);update();}).observe(box);
+  });
+  var all=function(){updates.forEach(function(update){update();});};
+  document.addEventListener('visibilitychange',all);window.addEventListener('pageshow',all);window.addEventListener('focus',all);
+  if(calm.addEventListener)calm.addEventListener('change',all);else if(calm.addListener)calm.addListener(all);
 })();

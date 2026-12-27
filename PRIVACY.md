@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 24 December 2026.
+Last updated 27 December 2026.
 
 Applies to Cadence from version 3.10.0.
 
@@ -30,6 +30,9 @@ song, artist, album, artwork, position and whether it is paused.
   Edge, Arc, Vivaldi, Chromium or Safari. For the tab, Cadence looks at the addresses of your open
   tabs to find music.youtube.com and reads the song details from that page only. It needs the
   browser's "Allow JavaScript from Apple Events" setting, which you switch on yourself.
+- Mac, Spotify in a browser: from the system's Now Playing information. To tell Spotify from another
+  site, Cadence asks the browser for the names of its open.spotify.com tabs, and only when what is
+  playing names an album. No other tab's name is read, and nothing from the page itself.
 - Windows: from the system's media sessions. In Auto, if no music app is playing, it can pick up
   another media session, including a video in a browser, and treat it as the song.
 - Linux: from MPRIS, the standard way players announce what they play.

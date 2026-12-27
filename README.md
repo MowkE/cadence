@@ -59,7 +59,7 @@ Cadence lives in your **menu bar (Mac)** / **system tray (Windows & Linux)** —
 
 ## Features
 
-- **No setup, no Premium** — reads the Spotify app on your Mac or PC directly; no developer app or API keys needed. **YouTube Music** and **Apple Music** work too
+- **No setup, no Premium** — reads Spotify on your Mac or PC directly, the app or open.spotify.com in your browser; no developer app or API keys needed. **YouTube Music** and **Apple Music** work too
 - **Synced lyrics** from LRCLIB (karaoke-style line highlighting), with Genius as an automatic fallback
 - **Make the words yours** — pick the lyric font (System, Rounded, Serif, Helvetica, Avenir, Futura, Didot, Mono), the text size, and your own colors for the lyrics, the current line and the song name. **Word by word** lights the sung word in a box and **Lens** curves the lines around the current one like glass
 - **Your screen, your rules** — choose which monitor the overlay lives on, keep the screen awake while music plays, and turn off the full-screen takeover when you step away
@@ -78,13 +78,15 @@ Cadence lives in your **menu bar (Mac)** / **system tray (Windows & Linux)** —
 
 ## Setup: there isn't any
 
-Cadence reads what's playing straight from the Spotify desktop app on your computer — no developer app, no API keys, and **no Premium**. Install it, open Spotify, play something.
+Cadence reads what's playing straight from Spotify on your computer, the desktop app or open.spotify.com in your browser — no developer app, no API keys, and **no Premium**. Install it, open Spotify, play something.
 
 - **Mac:** the first time, macOS asks whether Cadence may control Spotify — click **Allow**. (Changed your mind later? System Settings → Privacy & Security → Automation.)
 - **Windows:** nothing to approve. Cadence listens to the system media session Spotify already reports to — the same thing the volume flyout shows. Album art comes from a free iTunes/Deezer lookup, so it can occasionally differ from Spotify's.
 - **Linux:** nothing to approve either. Cadence reads the MPRIS bus every desktop player announces itself on — the Spotify app works out of the box, controls included. (Needs a systemd desktop, i.e. almost every distro; the overlay's transparency needs a compositor, which GNOME and KDE have by default.)
 
 Free accounts get everything: lyrics, visuals, and the play/pause/skip/seek controls in the overlay.
+
+**Spotify in your browser** needs nothing switched on. On a Mac, macOS asks once whether Cadence may control the browser; that is how it tells the Spotify tab from the others. A song from a host opens in your tab and you press play. On Windows and Linux browsers do not say which site is playing, so pick **Spotify** as the source instead of Auto. In Firefox on Windows this works while the Spotify app is closed.
 
 ### YouTube Music
 
@@ -101,6 +103,7 @@ Cadence works with YouTube Music too — pick **YouTube Music** under gear → *
 | Guest listens on | Plays along with a host on any service? |
 | --- | --- |
 | Spotify app (Mac) | Spotify hosts, yes. Other hosts need Spotify Web API keys (the app has no search) |
+| Spotify in a browser (Mac) | The song opens in your tab, you press play and Cadence keeps you in time |
 | Spotify Web API keys | Yes, any host |
 | YouTube Music in a browser (Mac) | Yes, any host |
 | Pear Desktop | Yes, any host (Pear 3.5 or newer, with the API Server plugin) |
@@ -142,7 +145,7 @@ You can also connect through Spotify's Web API with your own keys (gear → 🔑
 4. Save, then open the app's **Settings** to find your **Client ID** and **Client Secret**
 5. In Cadence, gear → 🔑, paste both and press **Connect**. Your browser opens once for Spotify's approval.
 
-The **Spotify** section in settings picks the source: **Auto** (the Web API while it's connected, otherwise the Spotify app), **Spotify app**, or **Web API**.
+The **Spotify** section in settings picks the source: **Auto** (the Web API while it's connected, otherwise Spotify on this computer), **Spotify**, or **Web API**.
 
 ## Listen along
 

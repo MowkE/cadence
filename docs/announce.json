@@ -1,8 +1,7 @@
 {
-  "id": "2026-12-3130-3k",
-  "minVersion": "3.13.0",
-  "title": "3,000 users. Thank you",
-  "body": "Cadence just passed 3,000 users. Thank you guys so much. Every download, bug report and idea got it here.\n\nNew in this update is your own pet. Open Settings, Pet to build one. Pick its shape, ears, eyes and color, name it, and drag it anywhere on your screen. It sings the song line by line in a little bubble, and the overlay steps aside while it is out.\n\nStudy mode can now block sites and apps on Mac. List what distracts you, and when you open one in a focus round your pet walks over and closes it.\n\nNext goal is 100,000 users in the next month. If you like Cadence, show a friend.",
-  "cta": { "label": "Instagram", "action": "url", "url": "https://www.instagram.com/cadence.play/" },
-  "cta2": { "label": "Discord", "action": "url", "url": "https://discord.gg/DA5NeAxdhy" }
+  "id": "2026-12-3131-friends-open",
+  "minVersion": "3.13.1",
+  "title": "Listen along and friends is now open to everyone!",
+  "body": "No invites needed anymore. Add your friends, start a session, and you all hear the same song at the same time.",
+  "cta": { "label": "Open friends", "action": "social" }
 }

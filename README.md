@@ -196,7 +196,7 @@ Cadence checks GitHub for a new version 15 seconds after launch and every 6 hour
 
 ## Invite friends
 
-Remix and Friends open by bringing people in. Your invite link is in **gear → Account → Invite friends** (it is `cadence://invite/@yourhandle`, with a website link for people who don't have Cadence yet). When one friend installs Cadence and signs in with your handle, **Remix** opens for you. At two, **Friends** opens: chat, listen along, karaoke & games, your listening card. Someone who was invited enters the handle once under **Account → Use invite**; it counts the moment they sign in. Accounts from before this existed keep everything.
+Friends, chat, listen along, games and your listening card are open to everyone. Remix and pets open by bringing people in. Your invite link is in **gear → Account → Invite friends** (it is `cadence://invite/@yourhandle`, with a website link for people who don't have Cadence yet). When one friend installs Cadence and signs in with your handle, **Remix** opens for you. At two, **pets** open. Someone who was invited enters the handle once under **Account → Use invite**; it counts the moment they sign in. Accounts from before this existed keep everything, and anyone who already made a pet keeps it.
 
 ## Karaoke & games
 
